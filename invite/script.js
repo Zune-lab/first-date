@@ -119,9 +119,9 @@
   when.addEventListener('input',sync);
 
   var no=document.getElementById('no'), yes=document.getElementById('yes'), zone=document.getElementById('zone'), hint=document.getElementById('hint');
-  var lines=['Ơ, nút bay mất tiêu rồi 🙈','Cún bảo bấm nút hồng đi 🐶','Thử lại lần nữa? Vẫn bay nhé 🪽','Chạy đâu cho thoát 💨','Nút này có cánh đó nha ✈️','Hết cửa rồi, bấm nút hồng thôi 💗'], n=0;
+  var lines=['Ơ, nút bay mất tiêu rồi 🙈','Cún bảo bấm nút xanh đi 🐶','Thử lại lần nữa? Vẫn bay nhé 🪽','Chạy đâu cho thoát 💨','Nút này có cánh đó nha ✈️','Hết cửa rồi, bấm nút xanh thôi 💗'], n=0;
   var flying=false, lastX=-999, lastY=-999;
-  function growYes(){var k=Math.min(n,14),h=56+k*16;yes.style.minHeight=h+'px';yes.style.fontSize=(1+k*.07)+'rem';zone.style.height=Math.max(122,h+14)+'px';yes.classList.toggle('big',k>=5)}
+  function growYes(){var k=Math.min(n,8),h=56+k*16;yes.style.minHeight=h+'px';yes.style.fontSize=(1+k*.07)+'rem';zone.style.height=Math.max(122,h+14)+'px';yes.classList.toggle('big',k>=5)}
   function dodge(e){
     if(e){e.preventDefault(); e.stopPropagation()}
     if(!flying){

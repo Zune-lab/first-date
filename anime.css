@@ -1,41 +1,70 @@
-/* Tiền · giao diện anime — nạp SAU hub.css và invite/style.css */
-:root{--sak:#ff8fc1;--hotp:#ff6fae;--ink-d:#2b1b4a;--display:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif}
-:root,:root[data-theme="dark"]{--bg:#150a33;--ink:#fff5fb;--soft:rgba(255,245,251,.74);--line:rgba(255,245,251,.24)}
-:root[data-theme="light"]{--bg:#cfeaff;--ink:#2b1b4a;--soft:rgba(43,27,74,.72);--line:rgba(43,27,74,.26)}
+/* Tiền · anime aqua v3 — gọn, nhẹ, nạp SAU hub.css và invite/style.css
+   Bảng màu: navy #06213a · aqua #7fe0dc · aqua đậm #2fb8be · mực #0b2a47 · giấy #fbfffe */
+:root{--aq:#7fe0dc;--aq2:#2fb8be;--nv:#0b2a47;--paper:#fbfffe;--display:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+:root,:root[data-theme="dark"]{--bg:#06213a;--ink:#effffd;--soft:rgba(239,255,253,.78);--line:rgba(239,255,253,.28)}
+:root[data-theme="light"]{--bg:#dff6f4;--ink:#0b2a47;--soft:rgba(11,42,71,.76);--line:rgba(11,42,71,.3)}
 html{background:var(--bg)}
-body{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-weight:400;background:
- radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent 60%),radial-gradient(1px 1px at 90px 140px,#fff,transparent 60%),
- radial-gradient(2px 2px at 200px 60px,#ffe3f1,transparent 60%),radial-gradient(1.2px 1.2px at 150px 220px,#cfe8ff,transparent 60%),
- linear-gradient(180deg,#150a33 0%,#3a1a6e 58%,#ff8fc1 135%) fixed;background-size:260px 260px,260px 260px,260px 260px,260px 260px,100% 100%}
-:root[data-theme="light"] body{background:linear-gradient(180deg,#8fd2ff 0%,#cfeaff 50%,#ffd6e8 100%) fixed}
-.blob,.scene,.embers,.grain{display:none}
-/* cánh hoa anh đào rơi (chỉ dùng transform nên nhẹ) */
-html::before{content:"";position:fixed;left:0;right:0;top:-220px;height:calc(100% + 220px);z-index:1;pointer-events:none;opacity:.8;
- background:radial-gradient(ellipse 4px 7px at 30px 40px,#ffc2dc 60%,transparent 66%),radial-gradient(ellipse 3px 6px at 120px 130px,#ffadd0 60%,transparent 66%),
- radial-gradient(ellipse 5px 8px at 70px 190px,#ffd3e6 60%,transparent 66%);background-size:180px 220px;animation:sakura 14s linear infinite;will-change:transform}
-@keyframes sakura{to{transform:translate3d(-40px,220px,0)}}
-@media (prefers-reduced-motion:reduce){html::before{animation:none}}
-/* thẻ truyện tranh */
-.card{background:#fffafd;border:3px solid var(--ink-d);border-radius:28px;box-shadow:8px 8px 0 var(--ink-d),0 0 0 7px rgba(255,143,193,.4);
- --ink:var(--ink-d);--soft:rgba(43,27,74,.74);--line:rgba(43,27,74,.22);--fill2:#fff0f7}
-.card::before{background:radial-gradient(circle,rgba(255,111,174,.35) 1.3px,transparent 1.8px) 0 0/10px 10px;-webkit-mask:linear-gradient(#000,transparent 50%);mask:linear-gradient(#000,transparent 50%);border-radius:inherit}
-h1,h2{font-family:var(--display);font-weight:800;font-style:normal;background:none;-webkit-text-fill-color:var(--ink-d);color:var(--ink-d);text-shadow:3px 3px 0 var(--sak)}
+body{background:none;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-weight:400}
+body::before,body::after,.blob,.scene,.embers,.grain{display:none}
+/* nền tĩnh: 1 lớp cố định (chỉ vẽ một lần) + sóng đáy tĩnh, không animation */
+html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--bg) url(bg-night.svg) center bottom/cover no-repeat}
+html[data-theme="light"]::before{background-image:url(bg-day.svg)}
+/* thẻ */
+.card{background:var(--paper);border:3px solid var(--nv);border-radius:28px;box-shadow:6px 6px 0 var(--nv);
+ --ink:var(--nv);--soft:rgba(11,42,71,.76);--line:rgba(11,42,71,.22);--fill2:#e8fbf9}
+.card::before{background:radial-gradient(circle,rgba(47,184,190,.3) 1.2px,transparent 1.7px) 0 0/10px 10px;-webkit-mask:linear-gradient(#000,transparent 45%);mask:linear-gradient(#000,transparent 45%);border-radius:inherit}
+.card::after{content:"✦";position:absolute;top:12px;left:16px;font-size:1.1rem;line-height:1;color:var(--aq2)}
+:root[data-theme] h1,:root[data-theme] h2,h1,h2{font-family:var(--display);font-weight:800;font-style:normal;background:none;-webkit-text-fill-color:var(--nv);color:var(--nv);text-shadow:2px 2px 0 var(--aq)}
 h1{font-size:3.6rem}
-.it,.love,.cap,.note small{font-family:var(--display);font-style:normal;font-weight:600}
-.lead{letter-spacing:.06em;color:var(--hotp)}
-.orn{color:var(--hotp)}
-.btn{font-family:var(--display);font-weight:800;font-size:1.1rem;color:#fff;background:linear-gradient(180deg,#ff9ccb,var(--hotp));border:3px solid var(--ink-d);box-shadow:0 5px 0 var(--ink-d);text-shadow:0 2px 0 rgba(43,27,74,.35)}
-.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink-d)}
-:root[data-theme] .btn.alt{background:#fff;color:var(--ink-d);text-shadow:none;border:3px solid var(--ink-d)}
-.back{font-family:var(--display);color:var(--soft)}
-.tile{background:#fff;border:3px solid var(--ink-d);border-radius:18px;box-shadow:0 4px 0 var(--ink-d)}
-.tile b{font-family:var(--display);font-style:normal;font-weight:700;font-size:1.05rem;color:var(--ink-d)}
-.tile[aria-pressed="true"]{background:var(--sak);transform:translateY(2px);box-shadow:0 2px 0 var(--ink-d)}
-.tile[aria-pressed="true"]::before{display:none}
-/* trang chủ */
-.tape{background:var(--sak);color:var(--ink-d);border-block:3px solid var(--ink-d);box-shadow:none}
+.it,.love,.cap,.note small,.back,.hint{font-family:var(--display);font-style:normal;font-weight:600}
+.lead,.orn{color:#167a82}
+/* nút: bỏ hiệu ứng ánh sáng cũ, hover gọn (nhấc nhẹ), bấm thì lún xuống */
+.btn::before,.btn::after,.btn.shine::after{display:none;animation:none}
+.btn{font-family:var(--display);font-weight:800;font-size:1.1rem;color:var(--nv);background:var(--aq);border:3px solid var(--nv);box-shadow:0 4px 0 var(--nv);text-shadow:none;transition:transform .18s var(--ease),box-shadow .18s var(--ease),background-color .18s}
+:root[data-theme] .btn.alt{background:#fff;color:var(--nv);border:3px solid var(--nv)}
+@media (hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--nv);background-color:#98ebe7}
+ :root[data-theme] .btn.alt:hover{background:#effffd}
+ .tile:hover,.fld:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--nv)}}
+.btn:active,.tile:active,.fld:active{transform:translateY(3px);box-shadow:0 1px 0 var(--nv)}
+.tile,.fld{background:#fff;border:3px solid var(--nv);border-radius:18px;box-shadow:0 4px 0 var(--nv);color:var(--nv);transition:transform .18s var(--ease),box-shadow .18s var(--ease),background-color .18s}
+.tile b{font-family:var(--display);font-style:normal;font-weight:700;font-size:1.05rem;color:var(--nv)}
+.tile[aria-pressed="true"]{background:var(--aq)}
+.tile::before,.tile[aria-pressed="true"]::before{display:none}
+.dots i{background:rgba(255,255,255,.3);border:2px solid var(--nv)}.dots i.a{background:var(--aq)}
+/* bảng chọn ngày giờ */
+.sheet{background:var(--paper);color:var(--nv);border:3px solid var(--nv);box-shadow:0 -5px 0 var(--aq)}
+.sheet .day,.sheet .nav,.sheet .sbtn{font-family:var(--display);color:var(--nv)}
+.sheet .day[aria-pressed="true"]{background:var(--aq2);color:#fff;border-radius:50%}
+.sheet .sbtn{border:2px solid var(--nv);border-radius:999px;background:#fff}
+/* trang chủ: chỉ chữ Tiền là điểm nhấn, còn lại giữ tĩnh */
+.tape{background:var(--aq);color:var(--nv);border-block:3px solid var(--nv);box-shadow:none}
 .run span,.sec,.pill,.toast,.prog strong,.cta,.ftitle{font-family:var(--display)}
-.title span{font-family:var(--display);font-weight:800;color:#fff;text-shadow:4px 4px 0 var(--hotp),8px 8px 0 var(--ink-d)}
+.title span{font-family:var(--display);font-weight:800;-webkit-text-fill-color:#fff;color:#fff;text-shadow:.04em .04em 0 var(--aq2),.08em .08em 0 var(--nv)}
 .sub{font-weight:500}
-.feature{border:3px solid var(--ink-d);box-shadow:7px 7px 0 var(--ink-d)}
-.row.locked{border:2px dashed var(--line)}
+.feature{border:3px solid var(--nv);box-shadow:6px 6px 0 var(--nv)}
+.row.locked{border:2px dashed var(--line);background:rgba(255,255,255,.06)}
+/* intro (một khoảnh khắc duy nhất) */
+body.intro-on{overflow:hidden}
+.intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;background:linear-gradient(180deg,#06213a,#0a4a73 60%,#2fb8be);transition:transform .8s cubic-bezier(.7,0,.2,1)}
+.intro.out{transform:translateY(-100%)}
+.intro .w{position:absolute;left:0;bottom:0;width:200%;height:36%;animation:wv 8s linear infinite}
+.intro .w2{height:26%;animation-duration:12s;animation-direction:reverse}
+.intro .w3{display:none}
+@keyframes wv{to{transform:translateX(-50%)}}
+.itx{position:relative;text-align:center;color:#fff;padding:0 20px;transform:translateY(-8vh)}
+.itx small{display:block;font:600 .95rem var(--display);letter-spacing:.2em;opacity:.9;animation:rise .7s .1s both}
+.ititle{font:800 clamp(5rem,28vw,9rem)/1.05 var(--display);-webkit-text-fill-color:#fff;text-shadow:.04em .04em 0 var(--aq2),.08em .08em 0 var(--nv);animation:pop .8s .25s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}
+.itx em{display:block;font:600 1rem var(--display);font-style:normal;margin-top:6px;opacity:.9;animation:rise .7s .6s both}
+.ibtn{margin-top:22px;font:800 1.1rem var(--display);color:var(--nv);background:#fff;border:3px solid var(--nv);border-radius:999px;padding:12px 32px;box-shadow:0 4px 0 var(--nv);cursor:pointer;animation:rise .7s .9s both;transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
+@media (hover:hover){.ibtn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--nv)}}
+.ibtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--nv)}
+:focus-visible{outline:3px solid var(--aq);outline-offset:3px}
+/* sửa lỗi hiển thị: bỏ chữ in hoa + giãn chữ, bỏ bóng đổ nặng của sticker, nút "Nhận lời mời" bo gọn */
+.sec{font-size:1.3rem;letter-spacing:.02em;text-transform:none;color:var(--aq)}
+.sec::after{background:repeating-linear-gradient(90deg,var(--aq) 0 8px,transparent 8px 14px)}
+.pill,.prog span{text-transform:none;letter-spacing:.02em;font-weight:700}
+.run span{letter-spacing:.06em}
+.stk{filter:none}
+#yes{border-radius:26px}
+:root[data-theme] h1,:root[data-theme] h2{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:var(--nv);color:var(--nv)}
