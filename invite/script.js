@@ -158,7 +158,7 @@
   var msg='';
   yes.addEventListener('click',function(){
     var w=placesText(), t=whenRaw();
-    msg='Chốt kèo nhé Trâm!'+(w?' Mình đi: '+w+'.':'')+(t?' Thời gian: '+t+'.':'')+' Không được bùng đâu đó 🐶💗';
+    msg='Chốt kèo nhé Tiền!'+(w?' Mình đi: '+w+'.':'')+(t?' Thời gian: '+t+'.':'')+' Không được bùng đâu đó 🐶💗';
     go(4);
     document.body.classList.add('party');
     burst(); setTimeout(burst,1100);
@@ -204,7 +204,7 @@
     e.preventDefault(); if(sending) return;
     var out=document.getElementById('copied'); if(!window.giftNotify){out.textContent='Thiếu file discord.js (kiểm tra thẻ script) 🥲';return}
     sending=true; out.textContent='Đang gửi…';
-    (window.giftNotify?giftNotify('💌 Trâm vừa gửi lời nhắn',{'Đi đâu':placesText()||'Chưa chọn','Khi nào':whenRaw()||'Chưa chọn','Lời nhắn':(document.getElementById('note').value.trim()||'(không viết gì)')}):Promise.resolve(false)).then(function(ok){
+    (window.giftNotify?giftNotify('💌 Tiền vừa gửi lời nhắn',{'Đi đâu':placesText()||'Chưa chọn','Khi nào':whenRaw()||'Chưa chọn','Lời nhắn':(document.getElementById('note').value.trim()||'(không viết gì)')}):Promise.resolve(false)).then(function(ok){
       if(ok){out.textContent='Đã gửi rồi nha 💌';dc.textContent='Đã gửi ✓';document.getElementById('note').disabled=true}
       else{sending=false;out.textContent='Chưa gửi được, thử lại nhé 🥲'}
     });

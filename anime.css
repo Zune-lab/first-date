@@ -1,0 +1,41 @@
+/* Tiền · giao diện anime — nạp SAU hub.css và invite/style.css */
+:root{--sak:#ff8fc1;--hotp:#ff6fae;--ink-d:#2b1b4a;--display:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif}
+:root,:root[data-theme="dark"]{--bg:#150a33;--ink:#fff5fb;--soft:rgba(255,245,251,.74);--line:rgba(255,245,251,.24)}
+:root[data-theme="light"]{--bg:#cfeaff;--ink:#2b1b4a;--soft:rgba(43,27,74,.72);--line:rgba(43,27,74,.26)}
+html{background:var(--bg)}
+body{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-weight:400;background:
+ radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent 60%),radial-gradient(1px 1px at 90px 140px,#fff,transparent 60%),
+ radial-gradient(2px 2px at 200px 60px,#ffe3f1,transparent 60%),radial-gradient(1.2px 1.2px at 150px 220px,#cfe8ff,transparent 60%),
+ linear-gradient(180deg,#150a33 0%,#3a1a6e 58%,#ff8fc1 135%) fixed;background-size:260px 260px,260px 260px,260px 260px,260px 260px,100% 100%}
+:root[data-theme="light"] body{background:linear-gradient(180deg,#8fd2ff 0%,#cfeaff 50%,#ffd6e8 100%) fixed}
+.blob,.scene,.embers,.grain{display:none}
+/* cánh hoa anh đào rơi (chỉ dùng transform nên nhẹ) */
+html::before{content:"";position:fixed;left:0;right:0;top:-220px;height:calc(100% + 220px);z-index:1;pointer-events:none;opacity:.8;
+ background:radial-gradient(ellipse 4px 7px at 30px 40px,#ffc2dc 60%,transparent 66%),radial-gradient(ellipse 3px 6px at 120px 130px,#ffadd0 60%,transparent 66%),
+ radial-gradient(ellipse 5px 8px at 70px 190px,#ffd3e6 60%,transparent 66%);background-size:180px 220px;animation:sakura 14s linear infinite;will-change:transform}
+@keyframes sakura{to{transform:translate3d(-40px,220px,0)}}
+@media (prefers-reduced-motion:reduce){html::before{animation:none}}
+/* thẻ truyện tranh */
+.card{background:#fffafd;border:3px solid var(--ink-d);border-radius:28px;box-shadow:8px 8px 0 var(--ink-d),0 0 0 7px rgba(255,143,193,.4);
+ --ink:var(--ink-d);--soft:rgba(43,27,74,.74);--line:rgba(43,27,74,.22);--fill2:#fff0f7}
+.card::before{background:radial-gradient(circle,rgba(255,111,174,.35) 1.3px,transparent 1.8px) 0 0/10px 10px;-webkit-mask:linear-gradient(#000,transparent 50%);mask:linear-gradient(#000,transparent 50%);border-radius:inherit}
+h1,h2{font-family:var(--display);font-weight:800;font-style:normal;background:none;-webkit-text-fill-color:var(--ink-d);color:var(--ink-d);text-shadow:3px 3px 0 var(--sak)}
+h1{font-size:3.6rem}
+.it,.love,.cap,.note small{font-family:var(--display);font-style:normal;font-weight:600}
+.lead{letter-spacing:.06em;color:var(--hotp)}
+.orn{color:var(--hotp)}
+.btn{font-family:var(--display);font-weight:800;font-size:1.1rem;color:#fff;background:linear-gradient(180deg,#ff9ccb,var(--hotp));border:3px solid var(--ink-d);box-shadow:0 5px 0 var(--ink-d);text-shadow:0 2px 0 rgba(43,27,74,.35)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink-d)}
+:root[data-theme] .btn.alt{background:#fff;color:var(--ink-d);text-shadow:none;border:3px solid var(--ink-d)}
+.back{font-family:var(--display);color:var(--soft)}
+.tile{background:#fff;border:3px solid var(--ink-d);border-radius:18px;box-shadow:0 4px 0 var(--ink-d)}
+.tile b{font-family:var(--display);font-style:normal;font-weight:700;font-size:1.05rem;color:var(--ink-d)}
+.tile[aria-pressed="true"]{background:var(--sak);transform:translateY(2px);box-shadow:0 2px 0 var(--ink-d)}
+.tile[aria-pressed="true"]::before{display:none}
+/* trang chủ */
+.tape{background:var(--sak);color:var(--ink-d);border-block:3px solid var(--ink-d);box-shadow:none}
+.run span,.sec,.pill,.toast,.prog strong,.cta,.ftitle{font-family:var(--display)}
+.title span{font-family:var(--display);font-weight:800;color:#fff;text-shadow:4px 4px 0 var(--hotp),8px 8px 0 var(--ink-d)}
+.sub{font-weight:500}
+.feature{border:3px solid var(--ink-d);box-shadow:7px 7px 0 var(--ink-d)}
+.row.locked{border:2px dashed var(--line)}
