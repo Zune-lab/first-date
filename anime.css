@@ -142,3 +142,12 @@ html[data-theme="light"]{background:linear-gradient(#4aa8ee,#86cdf6 45%,#c9eefb 
 .bg-moon,.bg-sun{translate:calc(var(--px,0)*-12px) calc(var(--py,0)*-6px)}
 .bg-cl{translate:calc(var(--px,0)*-14px) calc(var(--py,0)*-7px)}
 .bg-wv{left:-60px;translate:calc(var(--px,0)*var(--k)*-1px) 0}
+
+/* bảng chọn ngày giờ nằm ngoài .card nên phải tự đặt lại màu chữ (theme tối làm chữ trắng trên nền trắng) */
+.sheet{--ink:var(--nv);--soft:rgba(11,42,71,.7);--line:rgba(11,42,71,.22);--fill2:#e8fbf9}
+.sheet .wsep{color:var(--aq2)}
+.sheet .wband{background:rgba(127,224,220,.3);border:2px solid var(--nv)}
+.sheet #shut{background:var(--aq);color:var(--nv);font-weight:800;box-shadow:0 3px 0 var(--nv)}
+.sheet #clr{box-shadow:0 3px 0 var(--nv)}
+/* lớp phủ phía sau: bỏ blur (nặng khi nền đang chuyển động), dùng màu navy của giao diện */
+.ov{background:rgba(6,33,58,.6);-webkit-backdrop-filter:none;backdrop-filter:none}
