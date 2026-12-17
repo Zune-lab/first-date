@@ -210,8 +210,4 @@
     });
   });
   var DISCORD_ID='';
-  var tb=document.getElementById('theme'), root=document.documentElement;
-  var dark=true; try{dark=localStorage.getItem('gift-theme')!=='light'}catch(e){} root.setAttribute('data-theme',dark?'dark':'light');
-  function setIcon(){tb.textContent=dark?'☀️':'🌙'} setIcon();
-  tb.addEventListener('click',function(){dark=!dark;root.setAttribute('data-theme',dark?'dark':'light');try{localStorage.setItem('gift-theme',dark?'dark':'light')}catch(e){}setIcon()});
 })();
